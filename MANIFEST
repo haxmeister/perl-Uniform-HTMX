@@ -1,0 +1,10 @@
+Changes
+lib/Uniform/HTMX.pm
+Makefile.PL
+MANIFEST
+MANIFEST.SKIP
+LICENSE
+t/00-load.t
+t/01-methods.t
+t/pod.t
+

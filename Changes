@@ -1,0 +1,6 @@
+Revision history for Uniform::HTMX
+
+1.00  2026-08-22
+        - Production ready abstract base launch.
+        - Core header normalization algorithm stabilized.
+        - Full POD documentation and unit tests compiled.
