@@ -12,7 +12,7 @@ BEGIN {
     }
 }
 
-our $VERSION = '0.10';
+our $VERSION = '0.11';
 
 # Internal normalization utility available to all independent subclasses
 sub _normalize_headers {
@@ -395,11 +395,11 @@ module when C<JSON::MaybeXS> is unavailable.
 
 =head1 AUTHOR
 
-Your Name E<lt>you@cpan.orgE<gt>
+Joshua S. Day E<lt>HAX@cpan.orgE<gt>
 
 =head1 LICENSE AND COPYRIGHT
 
-This software is Copyright (c) 2026 by Your Name.
+This software is Copyright (c) 2026 by Joshua S. Day.
 
 This is free software, licensed under:
 
