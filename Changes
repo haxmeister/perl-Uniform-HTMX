@@ -12,3 +12,5 @@ Revision history for Uniform::HTMX
         - Extracted internal normalization engine logic out to Uniform::Utils.
         - Linked validation runtime tracking to object-oriented Uniform::Exceptions.
         - Upgraded prerequisite version mapping bounds inside Makefile.PL.
+0.15  2026-08-22
+        - Added links to POD

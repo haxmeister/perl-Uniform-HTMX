@@ -13,7 +13,7 @@ BEGIN {
     }
 }
 
-our $VERSION = '0.14';
+our $VERSION = '0.15';
 
 # Internal normalization utility available to all independent subclasses
 sub _normalize_headers {
@@ -365,6 +365,14 @@ Outbound values reject references and CR/LF characters to avoid accidental inval
 headers and response-splitting vulnerabilities. JSON-capable methods serialize their
 structured values with C<JSON::MaybeXS>, falling back to the core C<JSON::PP>
 module when C<JSON::MaybeXS> is unavailable.
+
+=head1 SEE ALSO
+
+L<Uniform>
+
+L<Uniform::HTMX::PSGI>
+
+L<Uniform::HTMX::Mojolicious>
 
 =head1 AUTHOR
 
