@@ -2,6 +2,7 @@ package Uniform::HTMX;
 
 use strict;
 use warnings;
+use Uniform::Utils qw(normalize_http_headers);
 use Carp qw(croak);
 BEGIN {
     if (eval { require JSON::MaybeXS; 1 }) {
@@ -12,41 +13,13 @@ BEGIN {
     }
 }
 
-our $VERSION = '0.11';
+our $VERSION = '0.13';
 
 # Internal normalization utility available to all independent subclasses
 sub _normalize_headers {
     my ($self, $hash) = @_;
-    croak "Header argument must be a HASH reference" unless ref($hash) eq 'HASH';
-
-    my (%normalized, %priority);
-    for my $key (keys %$hash) {
-        next unless defined $key;
-        my $val = $hash->{$key};
-        my $norm = lc "$key";
-        $norm =~ s/^\s+|\s+$//g;
-        my $is_http_env = $norm =~ s/^http[-_]//;
-        my $rank = ($is_http_env ? 0 : 2) + ($norm =~ /-/ ? 1 : 0);
-        $norm =~ tr/_/-/;
-        $norm =~ s/-+/-/g;
-
-        # Ignore unrelated or malformed names.  This also prevents a bogus
-        # key from colliding with a valid htmx header after normalization.
-        next unless $norm =~ /\Ahx-[a-z0-9]+(?:-[a-z0-9]+)*\z/;
-
-        # Some adapters preserve duplicate fields as an array.  HTTP defines
-        # these htmx fields as single values, so the last defined value wins.
-        if (ref($val) eq 'ARRAY') {
-            ($val) = reverse grep { defined && !ref } @$val;
-        }
-        next if ref $val;
-        # Prefer a real HTTP header spelling to its CGI/PSGI environment
-        # spelling if an adapter accidentally supplies both.
-        next if exists($priority{$norm}) && $priority{$norm} > $rank;
-        $normalized{$norm} = $val;
-        $priority{$norm} = $rank;
-    }
-    return \%normalized;
+    # Delegate cleanly to your core ecosystem utility!
+    return normalize_http_headers($hash);
 }
 
 sub _request_header {

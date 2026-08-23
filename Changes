@@ -6,3 +6,5 @@ Revision history for Uniform::HTMX
         - Full POD documentation and unit tests compiled.
 0.11  2026-08-22
         - POD author corrections
+0.13  2026-08-22
+        - now using Uniform ecosystem modules
