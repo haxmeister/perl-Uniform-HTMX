@@ -13,7 +13,7 @@ BEGIN {
     }
 }
 
-our $VERSION = '0.13';
+our $VERSION = '0.14';
 
 # Internal normalization utility available to all independent subclasses
 sub _normalize_headers {

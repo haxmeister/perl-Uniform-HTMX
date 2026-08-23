@@ -12,6 +12,7 @@ WriteMakefile(
 
     # Dependencies required to run the module in production
     PREREQ_PM => {
+	'Uniform'       => '1.00',
         'JSON::MaybeXS' => '1.004000',
     },
 
