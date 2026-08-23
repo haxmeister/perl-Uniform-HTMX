@@ -1,0 +1,69 @@
+Uniform::HTMX
+=============
+
+Extensible, framework-agnostic base layer for interacting with the htmx
+(https://htmx.org) client-side library from Perl.
+
+Uniform::HTMX decouples the htmx request/response header protocol from any
+particular web framework. It gives you a small, consistent set of methods for
+inspecting incoming htmx request headers (HX-Request, HX-Target, HX-Trigger,
+etc.) and for setting outbound response headers (HX-Trigger, HX-Redirect,
+HX-Reswap, and so on), so the same htmx-handling code works whether you're
+running under PSGI, Mojolicious, or anything else.
+
+This is an abstract base module -- it does not read or write headers to any
+network connection by itself. Instead you either:
+
+  * call Uniform::HTMX->driver(extract => ..., apply => ...) with two plain
+    subs that translate to and from your framework's request/response
+    objects, or
+
+  * write a small named subclass (see the SYNOPSIS and "EXTENDING
+    UNIFORM::HTMX" sections in the module's own documentation, e.g.
+    `perldoc Uniform::HTMX`).
+
+INSTALLATION
+
+To install this module, run the following commands:
+
+    perl Makefile.PL
+    make
+    make test
+    make install
+
+Alternatively, if you have cpanm installed:
+
+    cpanm .
+
+or, once released to CPAN:
+
+    cpanm Uniform::HTMX
+
+DEPENDENCIES
+
+This module requires these other modules and libraries:
+
+    Uniform::Utils
+    JSON::MaybeXS
+
+See Makefile.PL for exact version requirements, and TEST_REQUIRES for the
+additional modules needed to run the test suite.
+
+DOCUMENTATION
+
+After installing, full documentation is available with:
+
+    perldoc Uniform::HTMX
+
+SUPPORT AND DOCUMENTATION
+
+Bugs and feature requests can be reported at:
+
+    https://github.com/haxmeister/perl-Uniform-HTMX/issues
+
+LICENSE AND COPYRIGHT
+
+This software is Copyright (c) 2026 by Joshua S. Day.
+
+This is free software, licensed under the MIT (X11) License. See the LICENSE
+file included with this distribution for the full text.
