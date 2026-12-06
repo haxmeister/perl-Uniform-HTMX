@@ -1,36 +1,39 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
+## Supported versions
 
-The most recently released version of `Uniform::HTMX` on CPAN is supported
-with security fixes. Older versions are not maintained; please upgrade to
-the latest release before reporting an issue.
+Please report security problems against the latest release of Uniform::HTMX
+on CPAN. Older releases may also be affected, so include the version where
+you first saw the problem. Fixes are intended for the current release line;
+there is no promise of backports to every older version.
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
-If you believe you've found a security vulnerability in `Uniform::HTMX`
-(for example, a way to bypass the header-injection / CRLF validation in
-`_response_header`, or a way to smuggle unexpected data through
-`_normalize_headers`), please report it privately rather than opening a
-public GitHub issue.
+Send security reports privately to [HAX@cpan.org](mailto:HAX@cpan.org).
+Please do not open a public GitHub issue for a problem that could expose
+private data or allow an attacker to harm a running application.
 
-**Contact:** Joshua S. Day <HAX@cpan.org>
+Include as much of the following as you can:
 
-Please include:
+- The Uniform::HTMX version and Perl version.
+- The framework or driver you are using, if any.
+- A small example that shows the problem.
+- What you expected to happen and what happened instead.
+- The possible impact on an application.
 
-  * A description of the vulnerability and its potential impact.
-  * Steps to reproduce, including a minimal code sample if possible.
-  * The version of `Uniform::HTMX` (and any relevant driver subclass)
-    affected.
+Remove passwords, tokens, session cookies, and other private data from your
+example. Please give the maintainer a chance to investigate and prepare a
+fix before sharing details publicly.
 
-You should expect an acknowledgement within a reasonable timeframe. Once a
-fix is available, a new release will be pushed to CPAN and the issue will be
-credited in the `Changes` file unless you request otherwise.
+## Application safety
 
-## Scope
+Uniform::HTMX checks outgoing header values for invalid references and
+newline characters. Custom drivers should keep these checks in place.
+Do not bypass the response validation helpers when adding new methods.
 
-`Uniform::HTMX` is a base layer only; it does not read from or write to a
-network connection itself. Vulnerabilities specific to a particular driver
-subclass or framework integration (e.g. `Uniform::HTMX::PSGI`) should be
-reported to that distribution's own maintainers, unless the root cause is
-in this base module.
+Your application is still responsible for checking permissions, validating
+user input, and protecting private data. An htmx request header is not an
+authentication or authorization check.
+
+For ordinary bugs or feature requests, use the
+[GitHub issue tracker](https://github.com/haxmeister/perl-Uniform-HTMX/issues).

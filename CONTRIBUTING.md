@@ -1,58 +1,50 @@
 # Contributing to Uniform::HTMX
 
-Thanks for considering a contribution! This document covers the basics for
-getting a change accepted.
+Bug reports, documentation fixes, tests, and code improvements are welcome.
 
-## Reporting Bugs
+## Report a problem
 
-Please open an issue at:
-https://github.com/haxmeister/perl-Uniform-HTMX/issues
+Use the [GitHub issue tracker](https://github.com/haxmeister/perl-Uniform-HTMX/issues).
+Include your Perl version, module version, a small example, and the result
+you expected. For security issues, follow [SECURITY.md](SECURITY.md) instead.
 
-Include the version of `Uniform::HTMX` you're using, your Perl version
-(`perl -v`), and a minimal reproduction if possible.
+## Set up a development copy
 
-For security vulnerabilities, see `SECURITY.md` instead of opening a public
-issue.
+Fork the repository on GitHub, clone your fork, and create a branch from
+`main`. Then install the dependencies and run the tests:
 
-## Submitting Changes
+```sh
+cpanm --installdeps .
+perl Makefile.PL
+make
+make test
+```
 
-1. Fork the repository and create a branch for your change.
-2. Make your change, following the existing code style (4-space indent, no
-   tabs, `strict`/`warnings` everywhere).
-3. Add or update tests under `t/` covering your change. New public methods
-   or behavior changes should come with test coverage.
-4. Run the test suite:
+For documentation checks, install Test::Pod 1.44 or newer. The POD test
+skips when this optional module is not installed.
 
-   ```
-   perl Makefile.PL
-   make test
-   ```
+## Make a change
 
-5. Update `Changes` with a short description of your change under a new
-   version heading (or an "unreleased" heading if you're not sure what the
-   next version number will be).
-6. If you're changing or adding public API, update the POD in
-   `lib/Uniform/HTMX.pm` to match.
-7. Open a pull request describing what changed and why.
+- Keep changes small and focused on the problem.
+- Keep Uniform::HTMX independent of any web framework.
+- Preserve the public API unless a breaking change has been discussed.
+- Add tests that show the problem and verify the fix.
+- Do not bypass header validation when adding response methods.
+- Update the POD and README when behavior changes.
 
-## Design Principles
+The tests in `t/01-methods.t` cover request and response methods.
+The tests in `t/02-driver.t` cover the driver interface and extension hooks.
 
-When contributing, please keep these in mind (see the "EXTENDING
-UNIFORM::HTMX" section of the module's POD for the full rationale):
+## Check the distribution
 
-  * Public request/response methods should stay implemented in terms of the
-    small set of overridable hooks (`_in`, `_out`, `_encode_json`,
-    `_decode_json`, `_normalize_headers`) rather than reaching into
-    `$self->{...}` directly, so subclasses only need to override a hook to
-    change behavior everywhere.
-  * `_response_header` and `_event_header` enforce the validation that
-    prevents header-injection (CR/LF) issues. New response-setting methods
-    should be built on top of these, not bypass them.
-  * Changes should remain backward compatible with existing subclasses
-    (e.g. `Uniform::HTMX::PSGI`, `Uniform::HTMX::Mojolicious`) unless
-    explicitly discussed as a breaking change.
+Run `make test` before submitting changes. When you add a file that
+belongs in the CPAN archive, add it to `MANIFEST`. Build an archive with
+`make dist` and check that it contains the required files.
 
-## Code of Conduct
+## Submit your work
 
-Be respectful and constructive. Disagreements about design are fine and
-expected; personal attacks are not.
+Push your branch to your fork and open a pull request against `main`.
+Explain what changed, why it was needed, and which tests you ran.
+Keep unrelated changes in separate pull requests.
+
+The project uses the MIT License. See [LICENSE](LICENSE).
