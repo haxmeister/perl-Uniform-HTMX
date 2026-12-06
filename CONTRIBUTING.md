@@ -1,50 +1,65 @@
 # Contributing to Uniform::HTMX
 
-Bug reports, documentation fixes, tests, and code improvements are welcome.
+Thanks for considering a contribution! This document covers the basics for
+getting a change accepted.
 
-## Report a problem
+## Reporting Bugs
 
-Use the [GitHub issue tracker](https://github.com/haxmeister/perl-Uniform-HTMX/issues).
-Include your Perl version, module version, a small example, and the result
-you expected. For security issues, follow [SECURITY.md](SECURITY.md) instead.
+Please open an issue at:
+https://github.com/haxmeister/perl-Uniform-HTMX/issues
 
-## Set up a development copy
+Include the version of `Uniform::HTMX` you're using, your Perl version
+(`perl -v`), and a minimal reproduction if possible.
 
-Fork the repository on GitHub, clone your fork, and create a branch from
-`main`. Then install the dependencies and run the tests:
+For security vulnerabilities, see `SECURITY.md` instead of opening a public
+issue.
 
-```sh
-cpanm --installdeps .
-perl Makefile.PL
-make
-make test
-```
+## Submitting Changes
 
-For documentation checks, install Test::Pod 1.44 or newer. The POD test
-skips when this optional module is not installed.
+1. Fork the repository and create a branch for your change.
+2. Make your change, following the existing code style (4-space indent, no
+   tabs, `strict`/`warnings` everywhere).
+3. Add or update tests under `t/` covering your change. New public methods
+   or behavior changes should come with test coverage.
+4. Run the test suite:
 
-## Make a change
+   ```
+   cpanm --installdeps .
+   perl Makefile.PL
+   make
+   make test
+   ```
 
-- Keep changes small and focused on the problem.
-- Keep Uniform::HTMX independent of any web framework.
-- Preserve the public API unless a breaking change has been discussed.
-- Add tests that show the problem and verify the fix.
-- Do not bypass header validation when adding response methods.
-- Update the POD and README when behavior changes.
+5. Update `Changes` with a short description of your change under a new
+   version heading (or an "unreleased" heading if you're not sure what the
+   next version number will be).
+6. If you're changing or adding public API, update the POD in
+   `lib/Uniform/HTMX.pm` to match.
+7. Open a pull request describing what changed and why.
 
-The tests in `t/01-methods.t` cover request and response methods.
-The tests in `t/02-driver.t` cover the driver interface and extension hooks.
+## Design Principles
 
-## Check the distribution
+When contributing, please keep these in mind (see the "EXTENDING
+UNIFORM::HTMX" section of the module's POD for the full rationale):
 
-Run `make test` before submitting changes. When you add a file that
-belongs in the CPAN archive, add it to `MANIFEST`. Build an archive with
-`make dist` and check that it contains the required files.
+  * Public request/response methods should stay implemented in terms of the
+    small set of overridable hooks (`_in`, `_out`, `_encode_json`,
+    `_decode_json`, `_normalize_headers`) rather than reaching into
+    `$self->{...}` directly, so subclasses only need to override a hook to
+    change behavior everywhere.
+  * `_response_header` and `_event_header` enforce the validation that
+    prevents header-injection (CR/LF) issues. New response-setting methods
+    should be built on top of these, not bypass them.
+  * Changes should remain backward compatible with existing subclasses
+    (e.g. `Uniform::HTMX::PSGI`, `Uniform::HTMX::Mojolicious`) unless
+    explicitly discussed as a breaking change.
 
-## Submit your work
+## Release archives
 
-Push your branch to your fork and open a pull request against `main`.
-Explain what changed, why it was needed, and which tests you ran.
-Keep unrelated changes in separate pull requests.
+When adding files meant for CPAN, update `MANIFEST`. Run `make dist` and
+check the archive includes the intended documentation, tests, and modules.
 
-The project uses the MIT License. See [LICENSE](LICENSE).
+## Code of Conduct
+
+Be respectful and constructive. Disagreements about design are fine and
+expected; personal attacks are not.

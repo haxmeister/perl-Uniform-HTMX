@@ -2,8 +2,8 @@ Revision history for Uniform::HTMX
 
 0.17  2026-12-06
         - Added README.md with installation and usage examples.
-        - Added SECURITY.md with a private vulnerability reporting contact.
-        - Added CONTRIBUTING.md with development and testing instructions.
+        - Included SECURITY.md with an explicit security contact link.
+        - Included CONTRIBUTING.md with development and testing instructions.
         - Included all three documents in the CPAN distribution to address
           the missing core and experimental CPANTS Kwalitee indicators.
         - No runtime or public API changes.
